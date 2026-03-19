@@ -1,9 +1,10 @@
 [project]
-name = "legal-rag-parsers"
+name = "legal-rag-toolkit"
 version = "0.1.0"
-description = "Document parsing and embedding pipeline for legal-rag-mvp"
+description = "MCP server + Claude Code skills for semantic search over Turkish legal contracts and emails"
 requires-python = ">=3.11"
 dependencies = [
+    "mcp>=1.26",
     "pymupdf>=1.24",
     "pdfplumber>=0.11",
     "python-docx>=1.1",

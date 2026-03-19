@@ -13,20 +13,19 @@ Claude Desktop / Claude Code
         |
         | (MCP protocol via stdio)
         |
-[legal-rag-mvp MCP Server] (TypeScript, Node.js)
+[legal-rag-mvp MCP Server] (Python, FastMCP)
   |-- Tool: search_contracts    (hybrid dense+sparse vector search)
   |-- Tool: search_emails       (semantic search over email corpus)
   |-- Tool: get_document        (retrieve full doc/chunk by ID)
-  |-- Tool: ingest_documents    (trigger PDF/DOCX parsing pipeline)
-  |-- Tool: ingest_emails       (pull from IMAP, parse, embed, store)
+  |-- Tool: ingest_docs         (trigger PDF/DOCX parsing pipeline)
+  |-- Tool: ingest_email        (parse .eml files, embed, store)
   |-- Tool: list_sources        (show indexed documents/stats)
   |
   |-- LanceDB (embedded vector DB, Lance columnar files on disk)
-  |-- Python sidecar (document parsing + embedding generation)
-        |-- PyMuPDF + pdfplumber (PDF: text + tables)
-        |-- python-docx (DOCX: structural parsing)
-        |-- imap_tools (email fetching)
-        |-- BAAI/bge-m3 via FlagEmbedding (embedding model)
+  |-- PyMuPDF + pdfplumber (PDF: text + tables)
+  |-- python-docx (DOCX: structural parsing)
+  |-- imap_tools (email fetching)
+  |-- BAAI/bge-m3 via FlagEmbedding (embedding model)
 ```
 
 **Claude Code Skills** encode legal workflows on top of the MCP tools:

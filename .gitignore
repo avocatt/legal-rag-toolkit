@@ -1,21 +1,13 @@
 # Dependencies
-node_modules/
 .venv/
-
-# Build
-dist/
-*.js
-*.js.map
-*.d.ts
-!src/**/*.d.ts
-
-# LanceDB data
-data/lancedb/
 
 # Python
 __pycache__/
 *.pyc
 *.egg-info/
+
+# LanceDB data
+data/lancedb/
 
 # Test data (generated)
 test-data/generated/

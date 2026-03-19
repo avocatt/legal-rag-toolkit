@@ -5,8 +5,8 @@ MCP server providing semantic search over Turkish legal contracts and emails for
 See CONTEXT.md for architecture, decisions, and open questions.
 
 ## Stack
-- **MCP Server:** TypeScript (`@modelcontextprotocol/sdk` + `@lancedb/lancedb`)
-- **Parsing:** Python sidecar (PyMuPDF, pdfplumber, python-docx, imap_tools)
+- **MCP Server:** Python (`mcp[fastmcp]` + `lancedb`)
+- **Parsing:** PyMuPDF, pdfplumber, python-docx, imap_tools
 - **Embeddings:** BAAI/bge-m3 (hybrid dense+sparse, 8K context, Turkish support)
 - **Vector DB:** LanceDB (embedded, file-based, hybrid search)
 
