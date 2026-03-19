@@ -42,7 +42,7 @@ Claude Desktop / Claude Code
 |------|----------|-----------|
 | 2026-03-19 | LanceDB over ChromaDB/Qdrant | Zero-server embedded DB, native TS support, built-in hybrid search, file-based (easy backup). ChromaDB JS client needs a server; Qdrant needs Docker. |
 | 2026-03-19 | BAAI/bge-m3 for embeddings | 8K token context (critical for legal clauses), hybrid dense+sparse+ColBERT retrieval, MIT license, best multilingual retrieval scores. Turkish not in MIRACL benchmark but trained on Turkish via XLM-RoBERTa. |
-| 2026-03-19 | TypeScript MCP + Python sidecar | TS SDK is the reference MCP implementation. Document parsing/ML libraries are far stronger in Python. Clean separation via child process. |
+| 2026-03-19 | Python MCP server (was: TS + Python sidecar) | Changed from TypeScript to Python for MVP. All heavy lifting (parsing, embedding, LanceDB) is Python. Single-language avoids cross-process embedding calls. Python MCP SDK (FastMCP) is mature. Can revisit TS if needed later. |
 | 2026-03-19 | PyMuPDF + pdfplumber over Docling | Faster, lighter, sufficient for MVP. Docling (IBM, 37K stars) is the upgrade path if OCR or complex layouts are needed later. |
 | 2026-03-19 | IMAP (imap_tools) over Gmail API | No OAuth setup, no Google Cloud Console, simple app password auth, handles Turkish charset (ISO-8859-9). |
 | 2026-03-19 | Structure-aware chunking (future) | MVP starts with recursive character splitting. V2 upgrades to clause-boundary detection using heading styles and font-size changes. |
@@ -66,6 +66,10 @@ Note: `msbayindir/legal-text-embedding-turkish-v1` is a Turkish legal-specific m
 - **Local LLM:** Architecture is MCP-native, so any MCP client works. Swap Claude for Ollama/vLLM with an OpenAI-compatible MCP client.
 - **Structure-aware chunking:** Parse heading styles and font sizes to detect clause boundaries. Use LlamaIndex HierarchicalNodeParser for parent-child chunk relationships.
 - **Cross-encoder reranking:** Add `BAAI/bge-reranker-v2-m3` for top-k reranking after initial retrieval.
+
+## Known Issues / TODOs
+
+- **Test data uses ASCII Turkish:** Generated contracts/emails currently use ASCII transliteration ("sozlesme", "tasinmaz") instead of proper Unicode Turkish ("sozlesme", "tasinmaz"). Needs a pass to add proper Turkish characters (c, g, i, o, s, u) for realistic test data. Real-world documents exist in both forms, so the parser must handle both.
 
 ## Open Questions
 
