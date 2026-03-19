@@ -1,11 +1,5 @@
 # Project Context -- Legal RAG MVP
 
-## Problem Statement
-
-A Turkish law office has ~3,000-4,000 contracts (PDF/DOCX) and ~30,000+ emails. They need semantic search, Q&A, and eventually AI-assisted contract drafting. The system must be KVKK-aware for handling personal data in documents.
-
-Rather than a standalone web app, this system works **as an MCP server** that plugs into Claude Desktop or Claude Code. Claude serves as both the UI and the LLM. The backend handles: document ingestion, email ingestion, chunking, embedding, vector storage, and semantic search.
-
 ## Architecture
 
 ```
