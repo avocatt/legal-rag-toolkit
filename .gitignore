@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+.venv/
+
+# Build
+dist/
+*.js
+*.js.map
+*.d.ts
+!src/**/*.d.ts
+
+# LanceDB data
+data/lancedb/
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+
+# Test data (generated)
+test-data/generated/
+
+# Model cache
+models/
+.cache/
+
+# OS
+.DS_Store
+
+# Logs
+*.log
+
+# Environment (secrets go in macOS Keychain)
+.env
+.env.*

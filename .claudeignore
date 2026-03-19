@@ -1,0 +1,14 @@
+# Large binary/data files
+data/lancedb/
+models/
+test-data/generated/
+*.pdf
+*.docx
+*.eml
+
+# Dependencies
+node_modules/
+.venv/
+
+# Build artifacts
+dist/
